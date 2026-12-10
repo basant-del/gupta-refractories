@@ -7,6 +7,9 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  nitro: {
+    preset: process.env["NITRO_PRESET"] || "vercel",
+  },
   vite: {
     server: {
       allowedHosts: ["8c5fa57c1e3081919b7eafac2745b8f1--3000--preview.chatgpt.site"],
