@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Plus, ArrowUpRight } from "lucide-react";
 import { type Category, type Product, categories, COLOR_SWATCHES } from "@/data/products";
 import { useCart } from "@/hooks/use-cart";
-import { getSupabaseProducts } from "@/lib/supabase";
+import { getProducts } from "@/lib/db";
 import sanitary from "@/assets/prod-sanitary.jpg";
 import toilet from "@/assets/fixture-0.jpg";
 import basin from "@/assets/fixture-1.jpg";
@@ -115,7 +115,7 @@ export function FeaturedFixtures() {
     categories.find((c) => c.slug === "sanitaryware")?.items || [],
   );
   useEffect(() => {
-    void getSupabaseProducts().then((data) =>
+    void getProducts().then((data) =>
       setItems(data.filter((p) => p.categorySlug === "sanitaryware")),
     );
   }, []);

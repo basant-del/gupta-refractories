@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Search, UserRound, ShoppingBag, ChevronDown, Menu } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { allProducts } from "@/data/products";
-import { getSupabaseProducts } from "@/lib/supabase";
+import { getProducts } from "@/lib/db";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetClose } from "@/components/ui/sheet";
 
 const rooms = {
@@ -39,7 +39,7 @@ export function Nav() {
     };
   }, []);
   useEffect(() => {
-    if (panel === "Search") void getSupabaseProducts().then(setItems);
+    if (panel === "Search") void getProducts().then(setItems);
   }, [panel]);
   const toggle = (id: string) => setPanel(panel === id ? "" : id);
   const roomLinks = (room: keyof typeof rooms) =>

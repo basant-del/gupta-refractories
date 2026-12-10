@@ -5,13 +5,13 @@ import { Footer } from "@/components/site/footer";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetClose } from "@/components/ui/sheet";
 import { ProductCard } from "@/components/site/product-row";
 import { type Category, type Product } from "@/data/products";
-import { getSupabaseProducts, getSupabaseCategories } from "@/lib/supabase";
+import { getProducts, getCategories } from "@/lib/db";
 import { canonicalLink, absoluteUrl, jsonLd, breadcrumbSchema, SITE_NAME } from "@/lib/seo";
 import { SlidersHorizontal } from "lucide-react";
 
 export const Route = createFileRoute("/products/$category")({
   loader: async ({ params }) => {
-    const cats = await getSupabaseCategories();
+    const cats = await getCategories();
     const matched = cats.find((c) => c.slug === params.category);
     if (matched) {
       return {
@@ -80,12 +80,12 @@ function CategoryPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Load products from Supabase/fallback
+  // Load products from MongoDB/fallback
   useEffect(() => {
     let active = true;
     async function load() {
       setLoading(true);
-      const dbProducts = await getSupabaseProducts();
+      const dbProducts = await getProducts();
       if (active) {
         // Filter by category
         const filtered = dbProducts.filter((p) => p.categorySlug === category.slug);

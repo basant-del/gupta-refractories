@@ -1,0 +1,168 @@
+import { o as __toESM } from "../_runtime.mjs";
+import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
+import { y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { n as Nav, t as Footer } from "./footer-pWWwxiao.mjs";
+import { A as useCart, n as Route, o as displayPrice, s as productPhoto } from "./router-BIL9x3Y3.mjs";
+import { d as Plus, f as Minus, t as X, x as Check } from "../_libs/lucide-react.mjs";
+import { n as require_jsx_runtime } from "../_libs/radix-ui__react-context+react.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/products._category._product-DgLuv184.js
+var import_react = /* @__PURE__ */ __toESM(require_react());
+var import_jsx_runtime = require_jsx_runtime();
+function ProductDetailPage() {
+	const { product } = Route.useLoaderData();
+	const { addToCart } = useCart();
+	const [quantity, setQuantity] = (0, import_react.useState)(1);
+	const isUnavailable = product.badge === "out_of_stock" || product.badge === "coming_soon";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
+		className: "catalog-page min-h-screen",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Nav, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mx-auto max-w-6xl px-6 pt-12 pb-24",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+					to: "/products/$category",
+					params: { category: product.categorySlug },
+					className: "text-[10px] tracking-[0.28em] text-cream/60 uppercase transition-colors hover:text-accent",
+					children: ["← Back to ", product.categoryName]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mt-12 grid gap-12 md:grid-cols-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative aspect-square overflow-hidden bg-muted/10 rounded-lg border border-cream/10",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: productPhoto(product),
+							alt: product.name,
+							className: `w-full h-full object-cover transition-opacity duration-300 ${isUnavailable ? "opacity-40" : "opacity-100"}`
+						}), product.badge && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "absolute top-4 left-4 bg-accent text-ink text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full shadow-md",
+							children: product.badge.replace("_", " ")
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-col justify-between",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs tracking-[0.2em] text-accent uppercase font-medium",
+								children: product.brand
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+								className: "mt-4 font-serif text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.1] font-light text-cream",
+								children: product.name
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-6 flex items-center gap-6",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-xl font-light text-accent tracking-wide uppercase",
+									children: [
+										displayPrice(product),
+										" ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: product.unit })
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "flex items-center gap-2",
+									children: isUnavailable ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "flex items-center gap-1.5 text-xs text-red-400 bg-red-400/10 border border-red-400/20 px-3 py-1 rounded-full",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-3.5 h-3.5" }), product.badge === "out_of_stock" ? "Out of Stock" : "Coming Soon"]
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "flex items-center gap-1.5 text-xs text-green-400 bg-green-400/10 border border-green-400/20 px-3 py-1 rounded-full",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), "Available"]
+									})
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "hairline my-8" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm leading-relaxed text-cream/70",
+								children: product.description
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+								open: true,
+								className: "spec-panel",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", { children: "Technical specifications" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-2 gap-y-3 gap-x-6 text-sm border-t border-cream/5 pt-3",
+									children: [
+										product.size && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex justify-between border-b border-cream/5 pb-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-cream/50",
+												children: "Size"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "font-medium text-cream",
+												children: product.size
+											})]
+										}),
+										product.finish && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex justify-between border-b border-cream/5 pb-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-cream/50",
+												children: "Finish"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "font-medium text-cream",
+												children: product.finish
+											})]
+										}),
+										product.color && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex justify-between border-b border-cream/5 pb-2 col-span-2 sm:col-span-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-cream/50",
+												children: "Color"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "font-medium text-cream",
+												children: product.color
+											})]
+										})
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+								className: "spec-panel",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", { children: "Dimensions & CAD drawings" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+									product.size && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [product.size, ". "] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+										href: "/#contact",
+										children: "Request the dimensioned drawing"
+									}),
+									" for this model."
+								] })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+								className: "spec-panel",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", { children: "Installation guides" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+									href: "/#contact",
+									children: "Contact the showroom"
+								}), " for the manufacturer’s installation guide."] })]
+							})
+						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-12 flex flex-wrap gap-4 items-center",
+							children: [!isUnavailable && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center border border-cream/20 rounded h-12",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										"aria-label": "Decrease quantity",
+										onClick: () => setQuantity(Math.max(1, quantity - 1)),
+										className: "px-3 h-full hover:bg-cream/10 text-cream/60 transition-colors",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-4 h-4" })
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "px-4 text-sm font-medium w-12 text-center",
+										children: quantity
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										"aria-label": "Increase quantity",
+										onClick: () => setQuantity(quantity + 1),
+										className: "px-3 h-full hover:bg-cream/10 text-cream/60 transition-colors",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" })
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								onClick: () => addToCart(product, quantity),
+								disabled: isUnavailable,
+								className: "flex-1 min-w-[200px] h-12 bg-accent hover:bg-accent/90 disabled:bg-cream/10 disabled:text-cream/40 text-ink font-semibold tracking-widest text-xs uppercase transition-colors rounded cursor-pointer disabled:cursor-not-allowed",
+								children: product.badge === "coming_soon" ? "Coming Soon" : product.badge === "out_of_stock" ? "Out of Stock" : "Add to Quote"
+							})]
+						})]
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Footer, {})
+		]
+	});
+}
+export { ProductDetailPage as component };
